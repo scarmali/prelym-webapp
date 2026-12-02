@@ -31,7 +31,7 @@ The agent automates the [PRELYM File Preparation Guide](https://prelym-webapp.on
 
 3. **⚛️ Step 2: Add Hydrogens** → `*FH.pdb`
    - **Preferred**: Uses `reduce` (MolProbity suite) for optimal hydrogen placement
-   - **Fallback**: Uses PDBFixer if reduce not available
+   - **Fallback**: Uses PDB2PQR (PROPKA protonation at the chosen pH) if reduce is not available
    - Optimizes hydrogen bond networks
 
 4. **⚡ Step 3: Generate Charges** → `*.pqr`
@@ -51,7 +51,7 @@ The agent automates the [PRELYM File Preparation Guide](https://prelym-webapp.on
 # Create environment with all tools
 conda create -n prelym-prep python=3.9
 conda activate prelym-prep
-conda install -c conda-forge biopython pdbfixer openmm reduce pdb2pqr
+conda install -c conda-forge biopython reduce pdb2pqr
 
 # Or install with pip + conda tools
 pip install -r prelym_prep_requirements.txt
@@ -59,7 +59,7 @@ conda install -c conda-forge reduce pdb2pqr
 ```
 
 ### Manual Installation
-1. **Python dependencies**: `pip install biopython pdbfixer openmm`
+1. **Python dependencies**: `pip install biopython pdb2pqr`
 2. **reduce**: Download from [MolProbity](http://molprobity.biochem.duke.edu/)
 3. **pdb2pqr**: Download from [pdb2pqr.readthedocs.io](https://pdb2pqr.readthedocs.io/)
 
@@ -119,8 +119,7 @@ Optional:
 
 ### Required Python Packages
 - **biopython** - PDB parsing and manipulation
-- **pdbfixer** - Missing atom/hydrogen addition (fallback)
-- **openmm** - Molecular simulation toolkit
+- **pdb2pqr** - Charges, and hydrogens when reduce is not installed (installs PROPKA 3)
 
 ### Required External Tools
 - **pdb2pqr** - Partial charge assignment (REQUIRED)
@@ -142,7 +141,7 @@ conda install -c conda-forge pdb2pqr
 ```
 
 ### "reduce not found"
-Agent will use PDBFixer fallback, but for best results:
+Agent will add hydrogens with PDB2PQR instead. To use reduce:
 ```bash
 conda install -c conda-forge reduce
 ```
