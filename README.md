@@ -1,5 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="static/img/prelym-logo-dark.png">
+    <img src="static/img/prelym-logo.png" alt="PRELYM: automated prediction of lysine modifications on proteins" width="560">
+  </picture>
+</p>
+
 # PRELYM Web Application
-PRELYM: Automated Prediction of Lysine Modifications on Proteins
 
 A user-friendly web interface for predicting lysine reactivity patterns in protein structures using computational analysis.
 
