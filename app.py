@@ -440,8 +440,12 @@ def preview_results(job_id):
     try:
         # Read the Excel file and convert to JSON for preview
         df = pd.read_excel(results_file)
-        # Limit to first 100 rows for preview
-        preview_df = df.head(100)
+        # Drop the spreadsheet's saved row index ("Unnamed: 0") so it doesn't show as a column
+        df = df.loc[:, ~df.columns.astype(str).str.startswith('Unnamed')]
+        # Limit to first 100 rows for preview.
+        # Empty cells come back as NaN, which is not valid JSON; send them as null instead.
+        head = df.head(100)
+        preview_df = head.astype(object).where(head.notna(), None)
 
         return jsonify({
             'columns': list(preview_df.columns),
