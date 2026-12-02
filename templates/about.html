@@ -10,14 +10,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="{{ url_for('static', filename='prelym-theme.css') }}" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+    <meta name="theme-color" content="#022643">
 </head>
 <body>
     <header class="toolbar">
         <div class="toolbar-inner">
             <a href="/" class="toolbar-brand">
-                <img class="logo-mark" src="/logo.png" alt="PRELYM logo" width="44" height="44">
+                <img class="logo-mark" src="{{ url_for('static', filename='img/prelym-mark.png') }}" alt="PRELYM logo" width="44" height="44">
                 <span class="brand-text">
-                    <span class="brand-name"><span class="name-pre">PRE</span><span class="name-lym">LYM</span></span>
+                    <span class="brand-name"><span class="name-pre">PREL</span><span class="name-lym">YM</span></span>
                     <span class="brand-tag">Prediction of Lysine Modification</span>
                 </span>
             </a>
@@ -55,12 +59,13 @@
                     <div class="card-header bg-primary text-white">
                         <h3 class="mb-0" style="display: flex; align-items: center;">
                             <div class="me-2" style="width: 32px; height: 32px; background: rgba(255, 255, 255, 0.95); border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 2px;">
-                                <img src="/logo.png" alt="PRELYM Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
+                                <img src="{{ url_for('static', filename='img/prelym-mark.png') }}" alt="PRELYM Logo" style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px;">
                             </div>
                             About PRELYM
                         </h3>
                     </div>
                     <div class="card-body" style="padding: 2rem; background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);">
+                        <img class="about-wordmark" src="{{ url_for('static', filename='img/prelym-logo.png') }}" alt="PRELYM: automated prediction of lysine modifications on proteins" width="700" height="193">
                         <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 0; color: var(--dark-color);"><strong>PRELYM (Prediction of Lysine Modification)</strong> is a computational tool that predicts which lysine residues and N-terminal amino groups in a protein will react with bioconjugation reagents, and in what order. By analyzing a protein's three-dimensional structure, PRELYM empowers researchers to design more effective protein modifications for therapeutic and biotechnology applications.</p>
                     </div>
                 </div>
@@ -258,9 +263,9 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <img class="logo-mark" src="/logo.png" alt="PRELYM logo" width="45" height="45">
+                <img class="logo-mark" src="{{ url_for('static', filename='img/prelym-mark.png') }}" alt="PRELYM logo" width="45" height="45">
                 <div>
-                    <p class="name"><span class="name-pre">PRE</span><span class="name-lym">LYM</span></p>
+                    <p class="name"><span class="name-pre">PREL</span><span class="name-lym">YM</span></p>
                     <p class="desc">Automated prediction of lysine modifications on proteins from tertiary structure.</p>
                 </div>
             </div>
@@ -272,7 +277,6 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>Using PRELYM in a publication? Please cite Patel <em>et al.</em>, <em>PLoS ONE</em> 17(9): e0274606 (2022), <a href="https://doi.org/10.1371/journal.pone.0274606" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0274606</a>.</p>
             <p>&copy; 2026 Carmali Lab, School of Pharmacy, Queen's University Belfast.</p>
         </div>
     </footer>

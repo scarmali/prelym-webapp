@@ -55,11 +55,12 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 700; }
 .toolbar-inner { max-width: var(--page-max); margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .toolbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: inherit; }
 .toolbar-brand:hover { color: inherit; }
-.logo-mark { width: 44px; height: 44px; flex-shrink: 0; display: block; object-fit: contain; border-radius: 12px; background: #fff; }
+.logo-mark { width: 44px; height: 44px; flex-shrink: 0; display: block; object-fit: contain; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: .01em; }
-.name-pre { color: var(--ink); }
-.name-lym { background: linear-gradient(90deg, #1e5faa 0%, #4a90cf 50%, #14a0a0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.name-pre { color: #022643; }
+/* PREL / YM split and colours taken from the PRELYM wordmark */
+.name-lym { background: linear-gradient(90deg, #02586a 0%, #037b80 55%, #028c84 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .brand-tag { font-size: .74rem; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .toolbar-nav { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
 .toolbar-link { display: flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink-soft); font-size: .84rem; font-weight: 600; white-space: nowrap; }
@@ -87,6 +88,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 700; }
 .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--teal-100); color: var(--teal-700); border-radius: 999px; padding: 8px 18px; font-size: .86rem; font-weight: 600; text-decoration: none; }
 .hero-pill:hover { color: var(--teal-700); background: #c6e9e7; }
 @media (max-width: 640px) { .hero-title { font-size: 1.7rem; } }
+.hero-wordmark { margin: 0 0 20px; line-height: 0; }
+.hero-wordmark img { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; }
 
 /* Page heading (prepare / about) */
 .page-head { max-width: 900px; margin: 0 auto; padding: 40px 16px 8px; text-align: center; }
@@ -317,9 +320,10 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 700; }
 .site-footer { background: var(--footer-navy); color: rgba(255,255,255,.62); margin-top: 40px; }
 .footer-inner { max-width: var(--page-max); margin: 0 auto; padding: 40px 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .footer-brand { display: flex; align-items: center; gap: 12px; max-width: 460px; }
-.footer-brand .logo-mark { padding: 4px; }
+.footer-brand .logo-mark { padding: 5px; background: #fff; border-radius: 12px; }
 .footer-brand .name { font-size: 1.1rem; font-weight: 800; margin: 0 0 2px; }
 .footer-brand .name-pre { color: #fff; }
+.footer-brand .name-lym { background: linear-gradient(90deg, #5fc4c9 0%, #7fd8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .footer-brand .desc { font-size: .88rem; color: rgba(255,255,255,.6); margin: 0; line-height: 1.5; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .footer-links a {
@@ -333,3 +337,6 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 700; }
 .footer-bottom p { font-size: .76rem; color: rgba(255,255,255,.5); margin: 0; line-height: 1.6; }
 .footer-bottom a { color: rgba(255,255,255,.72); }
 .footer-bottom a:hover { color: #7fd8d4; }
+
+/* Full wordmark on the About page */
+.about-wordmark { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto 1.5rem; }

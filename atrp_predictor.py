@@ -11,6 +11,7 @@ import freesasa
 from MDAnalysis import *
 # from propkatraj import get_propka  # Not available in current version
 import itertools
+import os
 import numpy as np
 
 # Safe comparison functions to handle NaN values and type mismatches
@@ -310,22 +311,30 @@ def pdb2esa(filename,probe_radius):
 
 
 def pdb2pka(filename):
-    if not HAS_PROPKATRAJ:
-        print("Warning: propkatraj not available, using placeholder pKa values")
-        # Return placeholder DataFrame with typical pKa values
-        residues = ['ARG1', 'LYS2', 'HIS3', 'ASP4', 'GLU5', 'CYS6', 'TYR7']
-        pkas = [12.5, 10.5, 6.0, 3.9, 4.2, 8.2, 10.0]
-        return pd.DataFrame({'Residue': residues, 'pKa': pkas})
+    if HAS_PROPKATRAJ:
+        u = mda.Universe(filename)
+        pkatraj = PropkaTraj(u, select='protein', skip_failure=False)
+        pkatraj.run()
+        df = pkatraj.results.pkas
+        index = df.T[0].index.values
+        values = df.T[0].values
+        return pd.DataFrame({'Residue':index,'pKa':values})
 
+    # propkatraj pins propka==3.1, which conflicts with pdb2pqr's propka>=3.5,
+    # so run PROPKA directly the same way PropkaTraj does for a single frame:
+    # protein atoms only, default options, titratable groups in PROPKA order.
+    # On 4CHA this gives identical residues, order and pKa values.
+    import tempfile
+    import propka.run as propka_run
     u = mda.Universe(filename)
-    pkatraj = PropkaTraj(u, select='protein', skip_failure=False)
-    pkatraj.run()
-    df = pkatraj.results.pkas
-    index = df.T[0].index.values
-    values = df.T[0].values
-    df = pd.DataFrame({'Residue':index,'pKa':values})
-
-    return df
+    with tempfile.TemporaryDirectory() as tmpdir:
+        pdb_path = os.path.join(tmpdir, 'current.pdb')
+        u.select_atoms('protein').write(pdb_path)
+        mol = propka_run.single(pdb_path, optargs=['--quiet'], write_pka=False)
+    conformation = mol.conformations[mol.conformation_names[0]]
+    groups = conformation.get_titratable_groups()
+    return pd.DataFrame({'Residue': [g.atom.res_num for g in groups],
+                         'pKa': [g.pka_value for g in groups]})
 
 
 # In[4]:
@@ -614,6 +623,12 @@ def pdb2charge(filename,filename2):
     max_line = np.max(line_no)
     min_line = np.min(line_no)
     data = pd.read_csv(filename2,skiprows=min_line-1,nrows = max_line-min_line,delimiter=r'\s+',header=None)
+    # PQR files written with chain IDs (e.g. pdb2pqr --keep-chain, or the APBS
+    # server's keep-chain option) have an extra column after the residue name.
+    # Drop it so the residue number, coordinates and charge line up.
+    if data.shape[1] == 11 and not pd.api.types.is_numeric_dtype(data[4]):
+        data = data.drop(columns=[4])
+        data.columns = range(data.shape[1])
     data = data.rename(columns={1:'Atom No.',2:'Atom',3:'Amino Group',4:"Residue",5:'X',6:'Y',7:'Z',8:'Charge',9:'Radius'})
 
     lys_data = data[data['Amino Group'] == 'LYS']
