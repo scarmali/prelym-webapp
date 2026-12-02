@@ -72,7 +72,8 @@ try:
     #     print("Using full preparation agent (pdbfixer/openmm)")
     # else:
     #     raise ImportError("Full agent dependencies not available")
-except ImportError:
+except Exception as e:  # ImportError, or RuntimeError when pdb2pqr is missing
+    print(f"Full preparation agent unavailable ({e}); falling back to basic agent")
     try:
         from simple_prep_agent import SimplePrepAgent as PrelymPrepAgent
         PREP_AGENT_AVAILABLE = True
@@ -589,6 +590,10 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
         prep_job_status[job_id]['progress'] = 30
         save_prep_job_status()
 
+        # The full agent takes the user's pH and force field; the basic agent ignores them
+        prep_kwargs = {'ph': ph, 'forcefield': forcefield} if PREP_AGENT_TYPE == 'full' else {}
+        done_msg = 'Preparation completed!' if PREP_AGENT_TYPE == 'full' else 'Basic preparation completed!'
+
         # Handle different agent types based on actual methods available
         # Check if agent has unified interface methods (SimplePrepAgent style)
         has_unified_interface = hasattr(agent, 'prepare_from_protein') and hasattr(agent, 'prepare_from_pdb_id')
@@ -627,7 +632,7 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
             print(f"[PRELYM Prep] Job {job_id}: Agent type: {type(agent)}, has prepare_from_protein: {hasattr(agent, 'prepare_from_protein')}")
 
             try:
-                files = agent.prepare_from_protein(input_value, Path(output_dir))
+                files = agent.prepare_from_protein(input_value, Path(output_dir), **prep_kwargs)
                 print(f"[PRELYM Prep] Job {job_id}: prepare_from_protein completed successfully")
                 print(f"[PRELYM Prep] Job {job_id}: Returned files object: {files}")
                 print(f"[PRELYM Prep] Job {job_id}: Files type: {type(files)}")
@@ -637,7 +642,7 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
                         print(f"[PRELYM Prep] Job {job_id}: {key} -> {path} (exists: {Path(path).exists()})")
 
                 prep_job_status[job_id]['progress'] = 90
-                prep_job_status[job_id]['message'] = 'Basic preparation completed!'
+                prep_job_status[job_id]['message'] = done_msg
                 save_prep_job_status()
 
                 # Map SimplePrepAgent output to expected format
@@ -659,7 +664,7 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
             print(f"[PRELYM Prep] Job {job_id}: Agent type: {type(agent)}, has prepare_from_pdb_id: {hasattr(agent, 'prepare_from_pdb_id')}")
 
             try:
-                files = agent.prepare_from_pdb_id(input_value, Path(output_dir))
+                files = agent.prepare_from_pdb_id(input_value, Path(output_dir), **prep_kwargs)
                 print(f"[PRELYM Prep] Job {job_id}: prepare_from_pdb_id completed successfully")
                 print(f"[PRELYM Prep] Job {job_id}: Returned files object: {files}")
                 print(f"[PRELYM Prep] Job {job_id}: Files type: {type(files)}")
@@ -669,7 +674,7 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
                         print(f"[PRELYM Prep] Job {job_id}: {key} -> {path} (exists: {Path(path).exists()})")
 
                 prep_job_status[job_id]['progress'] = 90
-                prep_job_status[job_id]['message'] = 'Basic preparation completed!'
+                prep_job_status[job_id]['message'] = done_msg
                 save_prep_job_status()
 
                 # Map SimplePrepAgent output to expected format
@@ -704,7 +709,7 @@ def process_preparation(job_id, input_type, input_value, ph, forcefield, output_
                         print(f"[PRELYM Prep] Job {job_id}: {key} -> {path} (exists: {Path(path).exists()})")
 
                 prep_job_status[job_id]['progress'] = 90
-                prep_job_status[job_id]['message'] = 'Basic preparation completed!'
+                prep_job_status[job_id]['message'] = done_msg
                 save_prep_job_status()
 
                 # Map SimplePrepAgent output to expected format
