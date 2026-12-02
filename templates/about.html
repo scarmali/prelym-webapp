@@ -6,308 +6,37 @@
     <title>About PRELYM - Prediction of Lysine Modification</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #1e3a5f;
-            --secondary-color: #2d5aa0;
-            --accent-color: #4a90b8;
-            --light-blue: #6ba6cd;
-            --sky-blue: #87ceeb;
-            --dark-color: #0f2537;
-            --light-gray: #f8fafb;
-            --border-color: #e1ecf4;
-            --text-muted: #64748b;
-            --success-color: #059669;
-            --warning-color: #d97706;
-            --danger-color: #dc2626;
-        }
-
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-        html {
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--light-gray);
-            color: var(--dark-color);
-            font-weight: 400;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-
-        .main-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 50%, var(--accent-color) 100%);
-            color: white;
-            padding: 0;
-            margin-bottom: 3rem;
-            box-shadow: 0 4px 20px rgba(30, 58, 95, 0.15);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .main-header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)" /></svg>');
-            opacity: 0.3;
-        }
-
-        .header-content {
-            position: relative;
-            z-index: 2;
-            padding: 3rem 0;
-        }
-
-        .logo-section {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 5px;
-        }
-
-        .logo-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 5px;
-        }
-
-        .card {
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            background-color: white;
-            overflow: hidden;
-        }
-
-        .card-header {
-            border: none;
-            border-radius: 16px 16px 0 0 !important;
-            font-weight: 600;
-            padding: 1.5rem 2rem;
-        }
-
-        .card-header.bg-primary {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%) !important;
-        }
-
-        .card-header.bg-info {
-            background: linear-gradient(135deg, var(--accent-color) 0%, var(--light-blue) 100%) !important;
-        }
-
-        .card-header.bg-secondary {
-            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%) !important;
-        }
-
-        .card-header.bg-success {
-            background: linear-gradient(135deg, var(--success-color) 0%, #16a34a 100%) !important;
-        }
-
-        .card-header.bg-warning {
-            background: linear-gradient(135deg, var(--warning-color) 0%, #f59e0b 100%) !important;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            border: none;
-            border-radius: 8px;
-            font-weight: 500;
-            padding: 0.75rem 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 4px rgba(44, 82, 130, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(44, 82, 130, 0.3);
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
-        }
-
-        .btn-outline-primary {
-            border: 2px solid var(--primary-color);
-            color: var(--primary-color);
-            background: transparent;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-primary:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(44, 82, 130, 0.2);
-        }
-
-        .btn-outline-light {
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            color: rgba(255, 255, 255, 0.9);
-            background: transparent;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline-light:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border-color: white;
-        }
-
-        .text-primary {
-            color: var(--primary-color) !important;
-        }
-
-        .bg-primary {
-            background-color: var(--primary-color) !important;
-        }
-
-        .breadcrumb {
-            background: transparent;
-            padding: 0;
-        }
-
-        .breadcrumb-item a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .breadcrumb-item a:hover {
-            text-decoration: underline;
-        }
-
-        .feature-highlight {
-            background: linear-gradient(135deg, rgba(135, 206, 235, 0.1) 0%, rgba(74, 144, 184, 0.15) 100%);
-            border: 2px solid var(--accent-color);
-            border-radius: 12px;
-            padding: 2rem;
-            margin: 2rem 0;
-        }
-
-        .metric-card {
-            transition: all 0.3s ease;
-        }
-
-        .metric-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .citation-box {
-            background: linear-gradient(135deg, rgba(30, 58, 95, 0.05) 0%, rgba(74, 144, 184, 0.1) 100%);
-            border-left: 4px solid var(--primary-color);
-            padding: 1.5rem;
-            border-radius: 0 8px 8px 0;
-        }
-
-        /* Footer Styling */
-        .footer {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%) !important;
-            color: white;
-            padding: 3rem 0 2rem;
-            margin-top: 4rem;
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-            margin-right: calc(-50vw + 50%);
-            position: relative;
-        }
-
-        .footer-content {
-            text-align: center;
-        }
-
-        .footer-section {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .footer-section h5 {
-            color: white;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .footer-section p {
-            margin-bottom: 0.5rem;
-            opacity: 0.9;
-        }
-
-        .citation-link {
-            color: var(--sky-blue);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .citation-link:hover {
-            color: white;
-            text-decoration: underline;
-        }
-
-        .github-link {
-            color: var(--light-blue);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .github-link:hover {
-            color: white;
-            text-decoration: underline;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{{ url_for('static', filename='prelym-theme.css') }}" rel="stylesheet">
 </head>
 <body>
-    <!-- Header -->
-    <header class="main-header">
-        <div class="header-content">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <div class="logo-section">
-                            <div class="logo-icon">
-                                <img src="/logo.png" alt="PRELYM Logo">
-                            </div>
-                            <div>
-                                <h2 class="mb-0" style="font-size: 2rem; font-weight: 600; letter-spacing: -0.5px;">PRELYM</h2>
-                                <p class="mb-0 opacity-75" style="font-size: 0.9rem; font-weight: 300;">About the Science</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 text-end">
-                        <a href="/" class="btn btn-outline-light me-2">
-                            <i class="fas fa-home me-2"></i>Back to Homepage
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <header class="toolbar">
+        <div class="toolbar-inner">
+            <a href="/" class="toolbar-brand">
+                <img class="logo-mark" src="/logo.png" alt="PRELYM logo" width="44" height="44">
+                <span class="brand-text">
+                    <span class="brand-name"><span class="name-pre">PRE</span><span class="name-lym">LYM</span></span>
+                    <span class="brand-tag">Prediction of Lysine Modification</span>
+                </span>
+            </a>
+            <nav class="toolbar-nav">
+                <a href="/prepare" class="toolbar-link"><i class="fas fa-file-medical"></i><span class="label">Getting Started</span></a>
+                <a href="/#upload-section" class="toolbar-link"><i class="fas fa-flask"></i><span class="label">Analysis</span></a>
+                <a href="/about" class="toolbar-link current"><i class="fas fa-circle-info"></i><span class="label">About</span></a>
+                <a href="https://github.com/scarmali/PRELYM" target="_blank" rel="noopener" class="toolbar-link"><i class="fab fa-github"></i><span class="label">GitHub</span></a>
+                <a href="https://carmali-lab.com/" target="_blank" rel="noopener" class="toolbar-link"><img src="https://carmali-lab.com/images/logo.png" alt="Carmali Lab logo"><span class="label">Carmali Lab</span></a>
+            </nav>
         </div>
     </header>
+
+    <main>
+        <div class="page-head">
+            <h1>About the science</h1>
+            <p>How PRELYM predicts which lysines and N-termini react first, and where the method comes from.</p>
+        </div>
+
 
     <div class="container">
         <!-- Breadcrumb -->
@@ -414,6 +143,7 @@
                         </div>
                     </div>
                 </div>
+                </div>
 
                 <!-- Explore our key publications -->
                 <div class="card mb-4" style="margin-top: 4rem; border-top: 3px solid var(--secondary-color);">
@@ -507,43 +237,43 @@
                     </div>
                 </div>
 
+                <!-- Collaboration -->
+                <div class="card cta-card mb-4">
+                    <div class="card-body">
+                        <h2>Interested in collaboration?</h2>
+                        <p>We welcome partnerships with researchers, industry professionals, and institutions working in protein engineering, bioconjugation, and computational biology.</p>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <a href="mailto:s.carmali@qub.ac.uk" class="btn btn-primary"><i class="fas fa-envelope me-2"></i>Contact Us</a>
+                            <a href="https://github.com/scarmali/PRELYM" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="fab fa-github me-2"></i>GitHub</a>
+                        </div>
+                    </div>
+                </div>
 
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="row justify-content-center">
-                    <div class="col-lg-10">
-                        <div class="footer-section">
-                            <div class="mb-3">
-                                <i class="fas fa-users-cog fa-2x mb-3" style="color: var(--sky-blue);"></i>
-                                <h4 style="color: white; margin-bottom: 1rem; font-weight: 600;">Interested in Collaboration?</h4>
-                                <p style="margin-bottom: 1.5rem; opacity: 0.9; font-size: 1rem; line-height: 1.5;">We welcome partnerships with researchers, industry professionals, and institutions working in protein engineering, bioconjugation, and computational biology.</p>
-                            </div>
-                            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                                <a href="mailto:s.carmali@qub.ac.uk" class="btn btn-light" style="border-radius: 25px; padding: 0.75rem 1.5rem; font-weight: 600; background: rgba(255, 255, 255, 0.95); color: var(--primary-color); border: none; transition: all 0.3s ease;" onmouseover="this.style.background='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0, 0, 0, 0.15)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.95)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                                    <i class="fas fa-envelope me-2"></i>Contact Us
-                                </a>
-                                <a href="https://github.com/scarmali/PRELYM" target="_blank" class="btn" style="border-radius: 25px; padding: 0.75rem 1.5rem; font-weight: 600; background: rgba(255, 255, 255, 0.15); color: white; border: 2px solid rgba(255, 255, 255, 0.3); transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.25)'; this.style.borderColor='rgba(255, 255, 255, 0.5)'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.15)'; this.style.borderColor='rgba(255, 255, 255, 0.3)'; this.style.transform='translateY(0)';">
-                                    <i class="fab fa-github me-2"></i>GitHub
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-12">
-                        <hr style="border-color: rgba(255, 255, 255, 0.3);">
-                        <p class="mb-0" style="opacity: 0.7; font-size: 0.9rem;">
-                            © 2025 PRELYM - Automated Prediction of Lysine Modifications on Proteins
-                        </p>
-                    </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img class="logo-mark" src="/logo.png" alt="PRELYM logo" width="45" height="45">
+                <div>
+                    <p class="name"><span class="name-pre">PRE</span><span class="name-lym">LYM</span></p>
+                    <p class="desc">Automated prediction of lysine modifications on proteins from tertiary structure.</p>
                 </div>
             </div>
+            <div class="footer-links">
+                <a href="https://carmali-lab.com/" target="_blank" rel="noopener"><img src="https://carmali-lab.com/images/logo.png" alt="Carmali Lab logo"> Carmali Lab</a>
+                <a href="https://doi.org/10.1371/journal.pone.0274606" target="_blank" rel="noopener"><i class="fas fa-quote-left"></i> Cite PRELYM</a>
+                <a href="https://github.com/scarmali/PRELYM" target="_blank" rel="noopener"><i class="fab fa-github"></i> Report an issue</a>
+                <a href="mailto:s.carmali@qub.ac.uk"><i class="far fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Using PRELYM in a publication? Please cite Patel <em>et al.</em>, <em>PLoS ONE</em> 17(9): e0274606 (2022), <a href="https://doi.org/10.1371/journal.pone.0274606" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0274606</a>.</p>
+            <p>&copy; 2026 Carmali Lab, School of Pharmacy, Queen's University Belfast.</p>
         </div>
     </footer>
 
