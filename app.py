@@ -459,7 +459,11 @@ def preview_results(job_id):
 
 @app.route('/logo.png')
 def serve_logo():
-    return send_file('LOGO.PNG')
+    return send_file(os.path.join(APP_ROOT_DIR, 'static', 'img', 'prelym-mark.png'))
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_file(os.path.join(APP_ROOT_DIR, 'static', 'favicon.ico'), mimetype='image/vnd.microsoft.icon')
 
 @app.route('/chmyotrypsin/<filename>')
 def serve_example_file(filename):
